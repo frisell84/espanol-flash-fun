@@ -1,6 +1,13 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+/* Bundled fonts (no Google Fonts request): works offline in the iOS app. */
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/work-sans/300.css";
+@import "@fontsource/work-sans/400.css";
+@import "@fontsource/work-sans/500.css";
+@import "@fontsource/work-sans/600.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -165,6 +172,9 @@
       radial-gradient(circle at 12% 18%, oklch(0.85 0.09 80 / 0.5), transparent 45%),
       radial-gradient(circle at 88% 82%, oklch(0.78 0.07 150 / 0.35), transparent 45%);
     background-attachment: fixed;
+    /* Keep content clear of the iPhone notch / home indicator (0 in normal browsers). */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
   }
   h1, h2, .font-display {
     font-family: var(--font-display);
