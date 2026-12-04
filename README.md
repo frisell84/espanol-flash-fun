@@ -26,9 +26,13 @@ npm run preview
 
 builds and previews a production bundle.
 
+## iOS app
+
+The same app is wrapped for the App Store with Capacitor (`ios/`). `npm run build:app` builds a static, offline version and copies it into the Xcode project. The GitHub workflow `iOS → TestFlight` builds and uploads it without a Mac. Step-by-step guide and App Store texts (Swedish): `docs/app-store.md`.
+
 ## Built with
 
-Lovable, on its TanStack Start template: React 19, Vite, Tailwind, shadcn/ui. Pronunciation uses the Web Speech API (`es-ES`, `sv-SE`). The background "music" is generated in the browser with the Web Audio API (sine-wave chords). It is not a third-party track.
+Lovable, on its TanStack Start template: React 19, Vite, Tailwind, shadcn/ui. Fonts are bundled (`@fontsource`). Pronunciation uses the Web Speech API (`es-ES`, `sv-SE`). The background "music" is generated in the browser with the Web Audio API (sine-wave chords). It is not a third-party track.
 
 ## Status
 

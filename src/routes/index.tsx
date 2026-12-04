@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { words, categories, type Word } from "@/data/words";
 import { useAmbientMusic } from "@/hooks/use-ambient-music";
@@ -254,6 +254,11 @@ function Index() {
 
       <footer className="mt-auto pt-12 text-center text-xs text-muted-foreground">
         Hecho con cariño · öva lite varje dag
+        <div className="mt-2">
+          <Link to="/integritet" className="underline-offset-4 hover:underline">
+            Integritet
+          </Link>
+        </div>
       </footer>
     </main>
   );
