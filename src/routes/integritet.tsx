@@ -35,8 +35,9 @@ function Privacy() {
           skapas direkt i appen. Inget av det kräver internet eller lämnar ut något om dig.
         </p>
         <p>
-          Hur många kort du kan eller vill öva på igen räknas bara medan appen är öppen och sparas
-          inte.
+          Vilka ord du kan eller vill öva mer på, och dina inställningar, sparas bara lokalt på din
+          egen enhet så att du kan fortsätta där du slutade. De lämnar aldrig enheten. Du kan
+          nollställa dem i appen, och de försvinner helt om du tar bort appen.
         </p>
         <p>Om detta någon gång ändras uppdateras den här sidan innan ändringen görs.</p>
         <p>
@@ -48,7 +49,8 @@ function Privacy() {
       <p className="mt-4 leading-relaxed text-foreground">
         Flashkort Spanska collects no personal data. There are no accounts, ads, analytics or
         tracking. Everything runs on your device; pronunciation uses your device's built-in speech
-        synthesis. Nothing you do in the app is sent anywhere.
+        synthesis. Which words you know or want to practise is stored only on your device so you can
+        pick up where you left off. Nothing you do in the app is sent anywhere.
       </p>
     </main>
   );
