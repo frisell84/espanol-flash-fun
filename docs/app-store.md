@@ -82,7 +82,8 @@ Förslag på texter (ändra fritt så att de låter som du):
 > • Vänd kortet för att se översättningen
 > • Öva åt båda hållen: spanska → svenska eller svenska → spanska
 > • Lyssna på uttalet, på spanska och svenska
-> • Markera ord du vill öva mer på
+> • Markera ord du vill öva mer på – framstegen sparas på telefonen
+> • Öva bara på orden du inte kan än
 > • Lugn bakgrundsmusik om du vill
 >
 > Inga konton, ingen reklam, ingen spårning. Fungerar offline.
@@ -107,6 +108,7 @@ Under versionen, välj bygget från TestFlight, svara på frågorna och tryck
 
 Apple avvisar ibland appar som "bara är en webbsida" (riktlinje 4.2, minimal
 funktionalitet). Den här appen fungerar offline och har uttal och ljud, vilket hjälper.
-Det som skulle stärka den mest är att **spara framstegen** mellan gångerna
-(t.ex. vilka ord du kan), och kanske en daglig påminnelse. Blir den avvisad: svara
-granskaren, lägg till det och skicka igen. Det är vanligt och inte farligt.
+Framstegen sparas nu mellan gångerna (vilka ord du kan, vilka du vill öva mer på),
+med lägena "Inte klara" och "Öva mer". Det som skulle stärka appen ytterligare är en
+daglig påminnelse. Blir den avvisad: svara granskaren, lägg till det och skicka igen.
+Det är vanligt och inte farligt.
