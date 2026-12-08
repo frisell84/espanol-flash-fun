@@ -36,8 +36,8 @@ Appen kör helt på telefonen (ingen server, fungerar offline).
    - `APPLE_TEAM_ID`
    - `ASC_KEY_ID`
    - `ASC_ISSUER_ID`
-   - `ASC_KEY_P8_BASE64`: innehållet i `.p8`-filen base64-kodat
-     (Mac/Linux: `base64 -i AuthKey_XXXX.p8`)
+   - `ASC_KEY_P8`: öppna `.p8`-filen i en textredigerare och klistra in all text
+     (från `-----BEGIN PRIVATE KEY-----` till `-----END PRIVATE KEY-----`)
 4. Actions → **iOS → TestFlight** → Run workflow. Efter ca 10–20 min finns bygget i
    App Store Connect under TestFlight (Apple behandlar det en stund till).
 
