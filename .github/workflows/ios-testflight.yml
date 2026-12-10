@@ -24,6 +24,13 @@ jobs:
         with:
           node-version: 22
 
+      - name: Select newest Xcode (App Store requires the iOS 26 SDK)
+        run: |
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$XC" ]; then echo "::error::Xcode 26 saknas på den här runnern"; ls -d /Applications/Xcode*; exit 1; fi
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
