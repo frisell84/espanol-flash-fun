@@ -1,0 +1,37 @@
+# Uploads docs/screenshots/*.png (1320×2868) to the App Store version as iPhone 6.9" screenshots.
+# Run it from the Actions tab. Uses the same secrets as ios-testflight.yml.
+name: App Store → screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "App Store version"
+        default: "1.0"
+      replace:
+        description: "Replace screenshots that are already there"
+        type: boolean
+        default: true
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pyjwt[crypto]" requests
+      - name: Upload screenshots
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          BUNDLE_ID: se.frisell.flashkortspanska
+          VERSION: ${{ inputs.version }}
+          LOCALE: sv
+          DISPLAY_TYPE: APP_IPHONE_67
+          REPLACE: ${{ inputs.replace && '1' || '0' }}
+        run: python scripts/asc_screenshots.py
