@@ -1,0 +1,14 @@
+# Netlify (trna.netlify.app): publish the same static, offline build that goes into the iOS app.
+# The Lovable/Cloudflare build (`npm run build`) is not used here.
+[build]
+  command = "MOBILE_BUILD=1 npx vite build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app: let the app handle paths such as /integritet.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

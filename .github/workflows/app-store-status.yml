@@ -1,0 +1,28 @@
+# Reads the app's App Store status (version state, review submissions, latest builds). Read-only.
+# Run it from the Actions tab. Uses the same secrets as ios-testflight.yml.
+name: App Store → status
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/app-store-submission-fymyzd]
+    paths: [.github/workflows/app-store-status.yml, scripts/asc_status.py]
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pyjwt[crypto]" requests
+      - name: App Store status
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          BUNDLE_ID: se.frisell.flashkortspanska
+        run: python scripts/asc_status.py
