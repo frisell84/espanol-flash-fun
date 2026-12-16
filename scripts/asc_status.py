@@ -64,7 +64,22 @@ def main():
     builds = get("/builds", limit=3, sort="-uploadedDate", **{"filter[app]": app["id"]})["data"]
     for b in builds:
         a = b["attributes"]
-        say(f"Bygge {a['version']} ({a['uploadedDate'][:10]}): {a['processingState']}")
+        say(f"Bygge {a['version']} ({a['uploadedDate'][:10]}): {a['processingState']}, utgånget={a.get('expired')}")
+        d = get(f"/builds/{b['id']}/buildBetaDetail")["data"]["attributes"]
+        say(f"Bygge {a['version']} TestFlight: intern={d.get('internalBuildState')}, extern={d.get('externalBuildState')}")
+
+    # TestFlight groups and tester states (no names or e-mail addresses: the log is public).
+    groups = get(f"/apps/{app['id']}/betaGroups", limit=20)["data"]
+    for g in groups:
+        a = g["attributes"]
+        testers = get(f"/betaGroups/{g['id']}/betaTesters", limit=50)["data"]
+        states = [t["attributes"].get("state") for t in testers]
+        gb = get(f"/betaGroups/{g['id']}/builds", limit=10)["data"]
+        say(
+            f"TestFlight-grupp '{a['name']}': intern={a.get('isInternalGroup')}, "
+            f"alla byggen={a.get('hasAccessToAllBuilds')}, byggen={[x['attributes']['version'] for x in gb]}, "
+            f"testare={len(testers)} {states}"
+        )
 
 
 if __name__ == "__main__":
