@@ -1,0 +1,71 @@
+"""Print the App Store review status of the app (read-only), via the App Store Connect API.
+
+Used by .github/workflows/app-store-status.yml. Needs env:
+  ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (key text) or ASC_KEY_P8_BASE64, BUNDLE_ID
+Each line is also written as a GitHub notice so it shows on the check run.
+"""
+
+import base64
+import os
+import sys
+import time
+
+import jwt
+import requests
+
+API = "https://api.appstoreconnect.apple.com/v1"
+
+
+def token():
+    key = os.environ.get("ASC_KEY_P8") or base64.b64decode(os.environ["ASC_KEY_P8_BASE64"]).decode()
+    now = int(time.time())
+    return jwt.encode(
+        {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 1200, "aud": "appstoreconnect-v1"},
+        key,
+        algorithm="ES256",
+        headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"},
+    )
+
+
+S = requests.Session()
+S.headers["Authorization"] = f"Bearer {token()}"
+
+
+def get(path, **params):
+    r = S.get(API + path, params=params)
+    if r.status_code >= 400:
+        sys.exit(f"GET {path} -> {r.status_code}\n{r.text}")
+    return r.json()
+
+
+def say(line):
+    print(line)
+    print(f"::notice title=App Store::{line}")
+
+
+def main():
+    apps = get("/apps", **{"filter[bundleId]": os.environ["BUNDLE_ID"]})["data"]
+    if not apps:
+        say("Ingen app med det Bundle ID:t hittades i App Store Connect.")
+        return
+    app = apps[0]
+    say(f"App: {app['attributes']['name']}")
+
+    versions = get(f"/apps/{app['id']}/appStoreVersions", limit=5)["data"]
+    for v in versions:
+        a = v["attributes"]
+        say(f"Version {a['versionString']}: {a.get('appVersionState') or a.get('appStoreState')}")
+
+    subs = get(f"/apps/{app['id']}/reviewSubmissions", limit=5, **{"filter[platform]": "IOS"})["data"]
+    for s in subs:
+        a = s["attributes"]
+        say(f"Granskning skickad {a.get('submittedDate') or '-'}: {a.get('state')}")
+
+    builds = get("/builds", limit=3, sort="-uploadedDate", **{"filter[app]": app["id"]})["data"]
+    for b in builds:
+        a = b["attributes"]
+        say(f"Bygge {a['version']} ({a['uploadedDate'][:10]}): {a['processingState']}")
+
+
+if __name__ == "__main__":
+    main()
