@@ -1,4 +1,17 @@
-# Nästa steg (läge 16 december 2026)
+# Nästa steg
+
+## Uppdatering 17 december 2026: appen är godkänd 🎉
+
+Version 1.0 är godkänd av Apple (READY_FOR_DISTRIBUTION), och granskningen är avslutad.
+Videon behövdes till slut inte. Appens sida i App Store:
+https://apps.apple.com/se/app/id6845694530
+
+Testlänken nedan är också godkänd och fungerar. Det som står nedan är läget från
+16 december och sparas som historik.
+
+---
+
+## Läge 16 december 2026
 
 ## Var vi står
 
