@@ -49,7 +49,7 @@ def main():
         say("Ingen app med det Bundle ID:t hittades i App Store Connect.")
         return
     app = apps[0]
-    say(f"App: {app['attributes']['name']}")
+    say(f"App: {app['attributes']['name']} – https://apps.apple.com/se/app/id{app['id']}")
 
     versions = get(f"/apps/{app['id']}/appStoreVersions", limit=5)["data"]
     for v in versions:
