@@ -67,6 +67,10 @@ def main():
         say(f"Bygge {a['version']} ({a['uploadedDate'][:10]}): {a['processingState']}, utgånget={a.get('expired')}")
         d = get(f"/builds/{b['id']}/buildBetaDetail")["data"]["attributes"]
         say(f"Bygge {a['version']} TestFlight: intern={d.get('internalBuildState')}, extern={d.get('externalBuildState')}")
+        r = S.get(f"{API}/builds/{b['id']}/betaAppReviewSubmission")
+        sub = r.json().get("data") if r.ok else None
+        if sub:
+            say(f"Bygge {a['version']} betagranskning: {sub['attributes'].get('betaReviewState')}")
 
     # TestFlight groups and tester states (no names or e-mail addresses: the log is public).
     groups = get(f"/apps/{app['id']}/betaGroups", limit=20)["data"]
@@ -78,7 +82,7 @@ def main():
         say(
             f"TestFlight-grupp '{a['name']}': intern={a.get('isInternalGroup')}, "
             f"alla byggen={a.get('hasAccessToAllBuilds')}, byggen={[x['attributes']['version'] for x in gb]}, "
-            f"testare={len(testers)} {states}"
+            f"testare={len(testers)} {states}, publik länk={a.get('publicLinkEnabled')}"
         )
 
 
